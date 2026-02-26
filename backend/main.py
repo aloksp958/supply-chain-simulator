@@ -1,18 +1,33 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from typing import List
+import os
 
 import models, schemas, crud
 from database import SessionLocal, engine
 from engine import engine_instance
 
+# ──────────────────────────────────────────────
+# Path resolution (works both locally AND on Render)
+# ──────────────────────────────────────────────
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))          # .../backend
+ROOT_DIR = os.path.dirname(BASE_DIR)                           # .../supply_chain_sim
+FRONTEND_DIR = os.path.join(ROOT_DIR, "frontend")              # .../supply_chain_sim/frontend
+
+# Safety: create frontend dir if it doesn't exist
+os.makedirs(FRONTEND_DIR, exist_ok=True)
+
+# ──────────────────────────────────────────────
+# Create DB tables
+# ──────────────────────────────────────────────
 models.Base.metadata.create_all(bind=engine)
 
+# ──────────────────────────────────────────────
+# App instance
+# ──────────────────────────────────────────────
 app = FastAPI(title="Supply Chain Simulator")
-
-from fastapi.staticfiles import StaticFiles
-import os
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,16 +37,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-os.makedirs("../frontend", exist_ok=True)
-
-
+# ──────────────────────────────────────────────
 # Dependency
+# ──────────────────────────────────────────────
 def get_db():
     db = SessionLocal()
     try:
         yield db
     finally:
         db.close()
+
+# ──────────────────────────────────────────────
+# API Routes
+# ──────────────────────────────────────────────
 
 # System info
 @app.get("/api/status", response_model=schemas.SimulationStatus)
@@ -135,7 +153,6 @@ def seed_database(db: Session = Depends(get_db)):
 
 @app.post("/api/reset")
 def reset_database(db: Session = Depends(get_db)):
-    # Very basic reset
     db.query(models.DeliveryEvent).delete()
     db.query(models.Order).delete()
     db.query(models.Inventory).delete()
@@ -146,6 +163,8 @@ def reset_database(db: Session = Depends(get_db)):
     engine_instance.current_tick = 0
     return {"message": "Database reset"}
 
-# Mount the entire frontend directory to the root to serve all HTML files directly
-# MUST BE AT THE BOTTOM!
-app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
+# ──────────────────────────────────────────────
+# Static files — MUST BE AT THE BOTTOM
+# so that /api/* routes are matched first
+# ──────────────────────────────────────────────
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
