@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics - Supply Chain Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <h2>Synapse</h2>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-item">Dashboard</a>
+          <a href="analytics.html" class="nav-item active">Analytics</a>
+          <a href="logistics.html" class="nav-item">Logistics</a>
+          <a href="settings.html" class="nav-item">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <header class="top-header">
+          <div class="header-titles">
+            <h1>Data Analytics</h1>
+            <p class="subtitle">System Performance & Costs</p>
+          </div>
+          <div class="controls">
+            <button class="btn btn-secondary">Export Report</button>
+          </div>
+        </header>
+
+        <main class="dashboard-grid">
+          <!-- Top KPIs -->
+          <div class="kpi-row">
+            <div class="kpi-card bg-lilac">
+              <span class="kpi-label">Total Spend</span>
+              <div class="kpi-val">$24,530.00</div>
+            </div>
+            <div class="kpi-card bg-mint">
+              <span class="kpi-label">Avg Lead Time</span>
+              <div class="kpi-val">2.4 ticks</div>
+            </div>
+            <div class="kpi-card bg-yellow">
+              <span class="kpi-label">Fulfillment Rate</span>
+              <div class="kpi-val">98.5%</div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="content-columns" style="grid-template-columns: 1fr">
+            <section class="panel bg-white">
+              <div class="panel-header">
+                <h2>Monthly Expenditure Overview</h2>
+              </div>
+              <div style="padding: 1.5rem; height: 300px">
+                <canvas id="analyticsChart"></canvas>
+              </div>
+            </section>
+
+            <section class="panel bg-white">
+              <div class="panel-header">
+                <h2>Cost Breakdown by Node</h2>
+              </div>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Node Name</th>
+                      <th>Role</th>
+                      <th>Orders Fulfilled</th>
+                      <th>Total Transport Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>East Warehouse</td>
+                      <td>WAREHOUSE</td>
+                      <td>45</td>
+                      <td>$2,450.00</td>
+                    </tr>
+                    <tr>
+                      <td>West Warehouse</td>
+                      <td>WAREHOUSE</td>
+                      <td>32</td>
+                      <td>$4,120.00</td>
+                    </tr>
+                    <tr>
+                      <td>Global Supplier</td>
+                      <td>SUPPLIER</td>
+                      <td>12</td>
+                      <td>$11,500.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      const ctx = document.getElementById("analyticsChart").getContext("2d");
+      const analyticsChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+          datasets: [
+            {
+              label: "Transport Cost ($)",
+              data: [12000, 19000, 15000, 22000, 24530, 21000],
+              borderColor: "#1F2826",
+              backgroundColor: "rgba(31, 40, 38, 0.1)",
+              borderWidth: 3,
+              pointBackgroundColor: "#1F2826",
+              tension: 0.3,
+              fill: true,
+            },
+            {
+              label: "Inventory Storage ($)",
+              data: [8000, 9500, 7000, 11000, 12000, 10500],
+              borderColor: "#EBB64B",
+              backgroundColor: "rgba(235, 182, 75, 0.1)",
+              borderWidth: 3,
+              pointBackgroundColor: "#EBB64B",
+              tension: 0.3,
+              fill: true,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: "rgba(31, 40, 38, 0.05)",
+              },
+            },
+            x: {
+              grid: {
+                display: false,
+              },
+            },
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                font: {
+                  family: "'Inter', sans-serif",
+                },
+                color: "#586B65",
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

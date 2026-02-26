@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logistics - Supply Chain Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <h2>Synapse</h2>
+        </div>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-item">Dashboard</a>
+          <a href="analytics.html" class="nav-item">Analytics</a>
+          <a href="logistics.html" class="nav-item active">Logistics</a>
+          <a href="settings.html" class="nav-item">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <header class="top-header">
+          <div class="header-titles">
+            <h1>Route Logistics</h1>
+            <p class="subtitle">Live Network Edges</p>
+          </div>
+          <div class="controls">
+            <button class="btn btn-action">Optimize Routes</button>
+          </div>
+        </header>
+
+        <main class="dashboard-grid">
+          <!-- Content -->
+          <div class="content-columns" style="grid-template-columns: 1fr">
+            <section class="panel bg-white">
+              <div class="panel-header">
+                <h2>Established Supply Routes (Edges)</h2>
+              </div>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Source Node</th>
+                      <th>Target Node</th>
+                      <th>Distance (km)</th>
+                      <th>Cost/Unit</th>
+                      <th>Lead Time (Ticks)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Global Supplier</td>
+                      <td>East Warehouse</td>
+                      <td>200</td>
+                      <td>$1.50</td>
+                      <td>1</td>
+                    </tr>
+                    <tr>
+                      <td>Global Supplier</td>
+                      <td>West Warehouse</td>
+                      <td>2500</td>
+                      <td>$5.00</td>
+                      <td>4</td>
+                    </tr>
+                    <tr>
+                      <td>East Warehouse</td>
+                      <td>Acme Corp</td>
+                      <td>800</td>
+                      <td>$2.00</td>
+                      <td>2</td>
+                    </tr>
+                    <tr>
+                      <td>West Warehouse</td>
+                      <td>Acme Corp</td>
+                      <td>1800</td>
+                      <td>$4.00</td>
+                      <td>3</td>
+                    </tr>
+                    <tr>
+                      <td>West Warehouse</td>
+                      <td>Techies Inc</td>
+                      <td>800</td>
+                      <td>$1.50</td>
+                      <td>2</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
